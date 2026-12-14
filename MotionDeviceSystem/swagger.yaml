@@ -1,52 +1,321 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    MotionDeviceSystem: 
-      $ref: "https://smart-data-models.github.io/dataModel.OPCUA/MotionDeviceSystem/model.yaml#/MotionDeviceSystem"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OPCUA/MotionDeviceSystem/swagger.yaml
 info:
-  description:  |
-    MotionDeviceSystem provides a representation of a motion device system as an entry point to the OPC UA device set. This instance organises the information model of a complete robotics system using instances of the described ObjectTypes. A motion device system may consist of multiple motion devices, controllers and safety systems.
   title: MotionDeviceSystem
-  version: "0.1.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - MotionDeviceSystem
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OPCUA/MotionDeviceSystem/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OPCUA/MotionDeviceSystem/examples/example-normalized.jsonld"
+  description: MotionDeviceSystem provides a representation of a motion device system as an entry point to the OPC UA device set. This instance organises the information model of a complete robotics system using instances of the described ObjectTypes. A motion device system may consist of multiple motion devices, controllers and safety systems.
+  version: 0.2.0
+externalDocs:
+  description: MotionDeviceSystem data model
+  url: https://github.com/smart-data-models/dataModel.OPCUA/tree/master/MotionDeviceSystem
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMotionDeviceSystemEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - MotionDeviceSystem
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/MotionDeviceSystem'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OPCUA/MotionDeviceSystem/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MotionDeviceSystem:MotionDeviceSystem
+                    type: MotionDeviceSystem
+                    controllers:
+                    - browseName: uri:ngsi-ld:Controller
+                      components:
+                      - browseName: uri:ngsi-ld:Component
+                      manufacturer: Engineering Ingegneria Informatica
+                      model: Model
+                      parameterSet:
+                        cpuFanSpeed: 1600.0
+                        cabinetFanSpeed: 2000.5
+                        inputVoltage: 2500.0
+                        startUpTime: '2020-10-19T07:36:06.713Z'
+                        temperature: 50.0
+                        totalEnergyConsumption: 170.1
+                        totalPowerOnTime: ''
+                        upsState: alive
+                      productCode: MP695ENG004
+                      serialNumber: ENG-004
+                      software:
+                      - browseName: uri:ngsi-ld:Software
+                      taskControls:
+                      - browseName: uri:ngsi-ld:TaskControl
+                        componentName: TaskControl
+                        parameterSet:
+                          taskProgramName: TaskProg
+                          taskProgramLoaded: true
+                          executionMode: 0
+                    motionDevices:
+                    - browseName: uri:ngsi-ld:MotionDevice
+                      additionalComponents:
+                      - browseName: uri:ngsi-ld:AdditionalComponent
+                      axes:
+                      - browseName: uri:ngsi-ld:AxisX
+                        motionProfile: OTHER
+                        parameterSet:
+                          actualPosition: 1.0
+                          actualSpeed: 2.5
+                          actualAcceleration: 3.0
+                      - browseName: uri:ngsi-ld:AxisY
+                        motionProfile: LINEAR
+                        parameterSet:
+                          actualPosition: 1.0
+                          actualSpeed: 2.5
+                          actualAcceleration: 3.0
+                      manufacturer: Engineering Ingegneria Informatica
+                      model: Model
+                      motionDeviceCategory: OTHER
+                      powerTrains:
+                      - browseName: uri:ngsi-ld:PowerTrain
+                        gears:
+                        - browseName: uri:ngsi-ld:Gear
+                          gearRatio: 0.5
+                          manufacturer: Engineering Ingegneria Informatica
+                          model: Model
+                          pitch: 1.0
+                          productCode: MP695ENG003
+                          serialNumber: ENG-003
+                        motors:
+                        - browseName: uri:ngsi-ld:Motor
+                          manufacturer: Engineering Ingegneria Informatica
+                          model: Model
+                          parameterSet:
+                            brakeReleased: true
+                            effectiveLoadRate: 0
+                            motorTemperature: 75
+                          productCode: MP695ENG002
+                          serialNumber: ENG-002
+                    safetyStates:
+                    - browseName: uri:ngsi-ld:SafetyState
+                      emergencyStopFunctions:
+                      - browseName: uri:ngsi-ld:EmergencyStopFunction
+                        active: true
+                        name: emergencyStop
+                      parameterSet:
+                        emergencyStop: true
+                        operationalMode: AUTOMATIC
+                        protectiveStop: true
+                      protectiveStopFunctions:
+                      - browseName: uri:ngsi-ld:ProtectiveStopFunction
+                        active: true
+                        enabled: true
+                        name: protectiveStop
+                    '@context':
+                    - https://smart-data-models.github.io/data-models/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OPCUA/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OPCUA/MotionDeviceSystem/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MotionDeviceSystem
+                    type: MotionDeviceSystem
+                    controllers:
+                    - browseName:
+                        type: Property
+                        value: uri:ngsi-ld:Controller
+                      components:
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:Component
+                      manufacturer:
+                        type: Property
+                        value: Engineering Ingegneria Informatica
+                      model:
+                        type: Property
+                        value: Model
+                      parameterSet:
+                        type: Property
+                        value:
+                          cpuFanSpeed: 1600.0
+                          cabinetFanSpeed: 2000.5
+                          inputVoltage: 2500.0
+                          startUpTime: '2020-10-19T07:36:06.713Z'
+                          temperature: 50.0
+                          totalEnergyConsumption: 170.1
+                          totalPowerOnTime: ''
+                          upsState: alive
+                      productCode:
+                        type: Property
+                        value: MP695ENG004
+                      serialNumber:
+                        type: Property
+                        value: ENG-004
+                      software:
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:Software
+                      taskControls:
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:TaskControl
+                        componentName:
+                          type: Property
+                          value: TaskControl
+                        parameterSet:
+                          type: Property
+                          value:
+                            taskProgramName: TaskProg
+                            taskProgramLoaded: true
+                            executionMode: 0
+                    motionDevices:
+                    - browseName:
+                        type: Property
+                        value: uri:ngsi-ld:MotionDevice
+                      additionalComponents:
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:AdditionalComponent
+                      axes:
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:AxisX
+                        motionProfile:
+                          type: Property
+                          value: OTHER
+                        parameterSet:
+                          type: Property
+                          value:
+                            actualPosition: 1.0
+                            actualSpeed: 2.5
+                            actualAcceleration: 3.0
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:AxisY
+                        motionProfile:
+                          type: Property
+                          value: LINEAR
+                        parameterSet:
+                          type: Property
+                          value:
+                            actualPosition: 1.5
+                            actualSpeed: 2.0
+                            actualAcceleration: 3.0
+                      manufacturer:
+                        type: Property
+                        value: Engineering Ingegneria Informatica
+                      model:
+                        type: Property
+                        value: Model
+                      motionDeviceCategory:
+                        type: Property
+                        value: OTHER
+                      powerTrains:
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:PowerTrain
+                        gears:
+                        - browseName:
+                            type: Property
+                            value: uri:ngsi-ld:Gear
+                          gearRatio:
+                            type: Property
+                            value: 0.5
+                          manufacturer:
+                            type: Property
+                            value: Engineering Ingegneria Informatica
+                          model:
+                            type: Property
+                            value: Model
+                          pitch:
+                            type: Property
+                            value: 1.0
+                          productCode:
+                            type: Property
+                            value: MP695ENG003
+                          serialNumber:
+                            type: Property
+                            value: ENG-003
+                        motors:
+                        - browseName:
+                            type: Property
+                            value: uri:ngsi-ld:Motor
+                          manufacturer:
+                            type: Property
+                            value: Engineering Ingegneria Informatica
+                          model:
+                            type: Property
+                            value: Model
+                          parameterSet:
+                            type: Property
+                            value:
+                              brakeReleased: true
+                              effectiveLoadRate: 0
+                              motorTemperature: 75
+                          productCode:
+                            type: Property
+                            value: MP695ENG002
+                          serialNumber:
+                            type: Property
+                            value: ENG-002
+                    safetyStates:
+                    - browseName:
+                        type: Property
+                        value: uri:ngsi-ld:SafetyState
+                      emergencyStopFunctions:
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:EmergencyStopFunction
+                        active:
+                          type: Property
+                          value: true
+                        name:
+                          type: Property
+                          value: emergencyStop
+                      parameterSet:
+                        type: Property
+                        value:
+                          emergencyStop: true
+                          operationalMode: AUTOMATIC
+                          protectiveStop: true
+                      protectiveStopFunctions:
+                      - browseName:
+                          type: Property
+                          value: uri:ngsi-ld:ProtectiveStopFunction
+                        active:
+                          type: Property
+                          value: true
+                        enabled:
+                          type: Property
+                          value: true
+                        name:
+                          type: Property
+                          value: protectiveStop
+                    '@context':
+                    - https://smart-data-models.github.io/data-models/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OPCUA/master/context.jsonld
+components:
+  schemas:
+    MotionDeviceSystem:
+      $ref: https://smart-data-models.github.io/dataModel.OPCUA/MotionDeviceSystem/model.yaml#/MotionDeviceSystem

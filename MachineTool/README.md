@@ -7,7 +7,7 @@ Version: 0.0.1
 MachineTool is a mechanical device which is fixed (i.e. not mobile) and powered (typically by electricity and compressed air), typically used to process workpieces by selective removal/addition of material or mechanical deformation
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OPCUA/MachineTool/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OPCUA/MachineTool/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.OPCUA/blob/master/MachineTool/doc/spec.md)
 
